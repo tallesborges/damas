@@ -1,0 +1,34 @@
+{
+  "name": "damas",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite build && wrangler dev --port 8787",
+    "dev:ui": "vite",
+    "build": "bun run check && vite build",
+    "check": "tsc -p tsconfig.json && tsc -p tsconfig.worker.json && tsc -p tsconfig.offline.json && tsc -p tsconfig.tests.json",
+    "test": "bun test tests/rules.test.ts tests/bot.test.ts tests/solo.test.ts tests/school.test.ts tests/training.test.ts tests/network.test.ts",
+    "test:online": "bun test tests/online.test.ts",
+    "deploy": "bun run test && bun run build && wrangler deploy",
+    "test:browser": "bun tests/run-browser.ts",
+    "test:offline": "bun tests/run-offline.ts",
+    "training:bank": "bun tools/training/build.ts output/banco 600"
+  },
+  "dependencies": {
+    "@fontsource-variable/gabarito": "^6.0.0",
+    "@fontsource/shrikhand": "^6.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "@types/bun": "^1.5.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "wrangler": "^4.177.0"
+  }
+}

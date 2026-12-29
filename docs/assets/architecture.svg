@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#18242b">
+  <title>Damas architecture</title>
+  <desc>The browser runs the React app, a service worker, a web worker, and local storage. On Cloudflare, static assets send the game files, and a Worker routes API requests and WebSockets to one Room Durable Object per room and one Lobby Durable Object. Both sides use the same rules engine.</desc>
+  <defs>
+    <marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#18242b"/>
+    </marker>
+    <marker id="light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#fffaf0"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="690" rx="22" fill="#fff7e3"/>
+
+  <rect x="28" y="28" width="400" height="548" rx="16" fill="#f4b62c" stroke="#18242b" stroke-width="4"/>
+  <text x="52" y="76" font-size="30" font-weight="800">Browser</text>
+  <text x="404" y="75" font-size="20" text-anchor="end">one per player</text>
+
+  <rect x="656" y="28" width="516" height="548" rx="16" fill="#1f6576" stroke="#18242b" stroke-width="4"/>
+  <text x="680" y="76" font-size="30" font-weight="800" fill="#fffaf0">Cloudflare</text>
+
+  <g fill="#fffaf0" stroke="#18242b" stroke-width="2.5">
+    <rect x="52" y="100" width="352" height="88" rx="10"/>
+    <rect x="52" y="208" width="352" height="124" rx="10"/>
+    <rect x="52" y="352" width="352" height="88" rx="10"/>
+    <rect x="52" y="460" width="352" height="88" rx="10"/>
+    <rect x="680" y="100" width="468" height="88" rx="10"/>
+    <rect x="680" y="208" width="468" height="124" rx="10"/>
+    <rect x="680" y="396" width="206" height="152" rx="10"/>
+    <rect x="942" y="396" width="206" height="152" rx="10"/>
+  </g>
+
+  <g font-size="24" font-weight="700">
+    <text x="72" y="138">Service worker</text>
+    <text x="72" y="264">React app</text>
+    <text x="72" y="390">Web worker</text>
+    <text x="72" y="498">Local storage</text>
+    <text x="700" y="138">Static assets</text>
+    <text x="700" y="264">Worker</text>
+    <text x="700" y="434">Room</text>
+    <text x="962" y="434">Lobby</text>
+  </g>
+  <g font-size="20">
+    <text x="72" y="168">keeps the game files for offline use</text>
+    <text x="72" y="294">screens, board, and lessons</text>
+    <text x="72" y="420">picks the computer's moves</text>
+    <text x="72" y="528">solo games and progress</text>
+    <text x="700" y="168">the built files</text>
+    <text x="700" y="294">checks and routes every /api request</text>
+    <text x="700" y="464">one per room</text>
+    <text x="700" y="500">Durable Object</text>
+    <text x="700" y="528">with SQLite</text>
+    <text x="962" y="464">only one</text>
+    <text x="962" y="500">Durable Object</text>
+    <text x="962" y="528">with SQLite</text>
+  </g>
+
+  <g stroke="#18242b" stroke-width="3.5" fill="none">
+    <path d="M676 144H410" marker-end="url(#end)"/>
+    <path d="M410 246H676" marker-start="url(#end)" marker-end="url(#end)"/>
+    <path d="M410 312H676" marker-start="url(#end)" marker-end="url(#end)"/>
+  </g>
+  <g stroke="#fffaf0" stroke-width="3.5" fill="none">
+    <path d="M783 338V390" marker-start="url(#light)" marker-end="url(#light)"/>
+    <path d="M1045 338V390" marker-start="url(#light)" marker-end="url(#light)"/>
+    <path d="M892 472H936" marker-end="url(#light)"/>
+  </g>
+  <g font-size="19" font-weight="600" text-anchor="middle">
+    <text x="542" y="132">game files</text>
+    <text x="542" y="234">HTTP: create, join, list</text>
+    <text x="542" y="300">WebSocket: moves</text>
+  </g>
+
+  <rect x="28" y="600" width="1144" height="62" rx="12" fill="#18242b"/>
+  <text x="600" y="639" font-size="22" font-weight="600" text-anchor="middle" fill="#fffaf0">The same rules engine checks every move in the browser and on the server</text>
+</svg>
